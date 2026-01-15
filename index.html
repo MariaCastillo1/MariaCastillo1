@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akbal | La Nueva Era de la Justicia Digital</title>
+    <meta name="description" content="Plataforma de resolución de disputas impulsada por IA y blockchain. Justicia sin fronteras, rápida y legalmente vinculante.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #2b4851;
+            --primary-black: #212121;
+            --primary-light: #e6e7e7;
+            --accent-blue: #94d6e1;
+            --accent-orange: #e88154;
+            --bg-dark: #0a0f12;
+            --bg-card: rgba(43, 72, 81, 0.15);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --gradient-blue: linear-gradient(135deg, #94d6e1 0%, #2b4851 100%);
+            --gradient-orange: linear-gradient(135deg, #e88154 0%, #c66a42 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            background: rgba(10, 15, 18, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(148, 214, 225, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .nav-logo svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-cta {
+            background: var(--gradient-orange);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 129, 84, 0.3);
+        }
+
+        /* Hero Section - Split Screen */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(148, 214, 225, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(232, 129, 84, 0.05) 0%, transparent 50%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .hero-split {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .hero-split:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .hero-mediators {
+            border-right: 1px solid rgba(148, 214, 225, 0.2);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 214, 225, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+            width: fit-content;
+        }
+
+        .hero-badge-orange {
+            border-color: rgba(232, 129, 84, 0.3);
+            color: var(--accent-orange);
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: currentColor;
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-title span {
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-title-orange span {
+            background: var(--gradient-orange);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .hero-feature svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        .hero-feature-orange svg {
+            color: var(--accent-orange);
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            color: var(--primary-black);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(148, 214, 225, 0.3);
+        }
+
+        .btn-primary-orange {
+            background: var(--gradient-orange);
+            color: white;
+        }
+
+        .btn-primary-orange:hover {
+            box-shadow: 0 15px 40px rgba(232, 129, 84, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid rgba(148, 214, 225, 0.5);
+            color: var(--accent-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(148, 214, 225, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .btn-secondary-orange {
+            border-color: rgba(232, 129, 84, 0.5);
+            color: var(--accent-orange);
+        }
+
+        .btn-secondary-orange:hover {
+            background: rgba(232, 129, 84, 0.1);
+            border-color: var(--accent-orange);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 214, 225, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* Vision Section */
+        .vision {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(43, 72, 81, 0.1) 100%);
+            text-align: center;
+        }
+
+        .vision .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .vision-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 214, 225, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: left;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-blue);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(148, 214, 225, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .vision-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .vision-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(148, 214, 225, 0.1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .vision-icon svg {
+            width: 30px;
+            height: 30px;
+            color: var(--accent-blue);
+        }
+
+        .vision-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .vision-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: var(--bg-dark);
+        }
+
+        .steps-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+            opacity: 0.3;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-blue);
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .step:hover .step-number {
+            background: var(--accent-blue);
+            color: var(--primary-black);
+            transform: scale(1.1);
+        }
+
+        .step h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        /* Features Section - Mediators */
+        .mediators-section {
+            background: linear-gradient(135deg, rgba(43, 72, 81, 0.2) 0%, var(--bg-dark) 100%);
+            border-top: 1px solid rgba(148, 214, 225, 0.1);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(43, 72, 81, 0.1);
+            border: 1px solid rgba(148, 214, 225, 0.15);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(148, 214, 225, 0.4);
+            background: rgba(43, 72, 81, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .feature-card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(148, 214, 225, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-card-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-blue);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Features Section - Public */
+        .public-section {
+            background: linear-gradient(135deg, rgba(232, 129, 84, 0.05) 0%, var(--bg-dark) 100%);
+            border-top: 1px solid rgba(232, 129, 84, 0.1);
+        }
+
+        .public-section .feature-card {
+            border-color: rgba(232, 129, 84, 0.15);
+        }
+
+        .public-section .feature-card:hover {
+            border-color: rgba(232, 129, 84, 0.4);
+            background: rgba(232, 129, 84, 0.1);
+        }
+
+        .public-section .feature-card-icon {
+            background: rgba(232, 129, 84, 0.15);
+        }
+
+        .public-section .feature-card-icon svg {
+            color: var(--accent-orange);
+        }
+
+        /* Why Different */
+        .why-different {
+            background: var(--bg-dark);
+            text-align: center;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 214, 225, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .comparison-card:hover {
+            border-color: var(--accent-blue);
+            transform: scale(1.02);
+        }
+
+        .comparison-card .old {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-decoration: line-through;
+            margin-bottom: 0.5rem;
+        }
+
+        .comparison-card .new {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(43, 72, 81, 0.15) 100%);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid rgba(148, 214, 225, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .trust-item:hover {
+            border-color: rgba(148, 214, 225, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .trust-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(148, 214, 225, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .trust-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--accent-blue);
+        }
+
+        .trust-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-item p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Future Section */
+        .future-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-black) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .future-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2394d6e1' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .future-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .future-items {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .future-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .future-item svg {
+            color: var(--accent-orange);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--bg-dark);
+            padding: 8rem 2rem;
+        }
+
+        .cta-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(148, 214, 225, 0.2);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .cta-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-box-orange {
+            border-color: rgba(232, 129, 84, 0.2);
+        }
+
+        .cta-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-black);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid rgba(148, 214, 225, 0.1);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--text-primary);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(148, 214, 225, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent-blue);
+            color: var(--primary-black);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-mediators {
+                border-right: none;
+                border-bottom: 1px solid rgba(148, 214, 225, 0.2);
+            }
+
+            .hero-split {
+                padding: 3rem 2rem;
+            }
+
+            .vision-grid,
+            .comparison-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .steps-container::before {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vision-grid,
+            .comparison-grid,
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .future-items {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 100 120" fill="currentColor">
+                    <circle cx="25" cy="25" r="15"/>
+                    <circle cx="75" cy="25" r="15"/>
+                    <circle cx="50" cy="85" r="15"/>
+                    <path d="M50 10 L50 45 Q50 60 35 70 L15 85 L15 45 Q15 30 30 20 Z"/>
+                    <path d="M50 10 L50 45 Q50 60 65 70 L85 85 L85 45 Q85 30 70 20 Z"/>
+                </svg>
+                Akbal
+            </a>
+            <div class="nav-links">
+                <a href="#vision">Visión</a>
+                <a href="#mediadores">Mediadores</a>
+                <a href="#clientes">Clientes</a>
+                <a href="#como-funciona">Cómo Funciona</a>
+                <a href="#contacto" class="nav-cta">Comenzar</a>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Split Screen -->
+    <section class="hero">
+        <!-- For Mediators -->
+        <div class="hero-split hero-mediators">
+            <span class="hero-badge">
+                Acceso Anticipado Disponible
+            </span>
+            <h1 class="hero-title">
+                Conviértete en <span>mediador fundador</span> del futuro de la justicia
+            </h1>
+            <p class="hero-description">
+                No es solo una plataforma — es una nueva jurisdicción para la era digital. Los primeros adoptantes obtienen acceso prioritario, derechos de gobernanza y participación en el crecimiento futuro.
+            </p>
+            <div class="hero-features">
+                <div class="hero-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Análisis de casos asistido por IA</span>
+                </div>
+                <div class="hero-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Escrow inteligente y ejecución automatizada</span>
+                </div>
+                <div class="hero-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Marketplace de mediadores — sin buscar clientes</span>
+                </div>
+                <div class="hero-feature">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Perfiles basados en reputación</span>
+                </div>
+            </div>
+            <div class="hero-cta-group">
+                <a href="#" class="btn btn-primary">Únete como Mediador Fundador</a>
+                <a href="#" class="btn btn-secondary">Explorar Oportunidades</a>
+            </div>
+        </div>
+
+        <!-- For Public -->
+        <div class="hero-split hero-public">
+            <span class="hero-badge hero-badge-orange">
+                Resuelve Disputas Ahora
+            </span>
+            <h1 class="hero-title hero-title-orange">
+                Resuelve conflictos <span>más rápido</span>, de forma justa y 100% legal
+            </h1>
+            <p class="hero-description">
+                Justicia sin fronteras. Impulsada por IA. Ejecutada con blockchain. Desde freelancers hasta grandes empresas — Akbal resuelve disputas que los tribunales no pueden.
+            </p>
+            <div class="hero-features">
+                <div class="hero-feature hero-feature-orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Recepción de casos guiada por IA</span>
+                </div>
+                <div class="hero-feature hero-feature-orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Escrow con contratos inteligentes</span>
+                </div>
+                <div class="hero-feature hero-feature-orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Pipeline: Mediación → Arbitraje → Ejecución</span>
+                </div>
+                <div class="hero-feature hero-feature-orange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Tiempos y precios transparentes</span>
+                </div>
+            </div>
+            <div class="hero-cta-group">
+                <a href="#" class="btn btn-primary btn-primary-orange">Inicia Tu Caso</a>
+                <a href="#" class="btn btn-secondary btn-secondary-orange">Ver Cómo Funciona</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="vision" id="vision">
+        <div class="container">
+            <span class="section-badge">Nuestra Visión</span>
+            <h2 class="section-title">Estamos construyendo la capa de<br>justicia para Internet</h2>
+            <p class="section-subtitle">
+                Akbal es más que una plataforma de resolución de disputas. Es la infraestructura fundamental para la justicia digital global.
+            </p>
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <div class="vision-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3>Capa de Gobernanza IA</h3>
+                    <p>Inteligencia artificial avanzada que analiza casos, identifica patrones y sugiere resoluciones justas basadas en precedentes globales.</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <h3>Sistema Operativo de Disputas</h3>
+                    <p>Una plataforma integral que gestiona todo el ciclo de vida de una disputa, desde la presentación hasta la ejecución final.</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3>Jurisdicción Digital</h3>
+                    <p>Un marco legal reconocido internacionalmente para resolver disputas transfronterizas y contratos inteligentes Web3.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <span class="section-badge">Proceso Simple</span>
+            <h2 class="section-title">¿Cómo Funciona?</h2>
+            <p class="section-subtitle">
+                Tres pasos simples para resolver tu disputa de manera rápida y legalmente vinculante.
+            </p>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Presenta tu Caso</h3>
+                    <p>Describe tu disputa usando nuestro formulario guiado por IA. El sistema analiza automáticamente la naturaleza del conflicto.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Match con Mediador</h3>
+                    <p>Nuestra IA selecciona al mediador ideal basándose en experiencia, especialización y disponibilidad. Triage inteligente garantizado.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Resolución + Ejecución</h3>
+                    <p>Obtén una resolución vinculante respaldada por contratos inteligentes. Cumplimiento automático y seguro con blockchain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features for Mediators -->
+    <section class="mediators-section" id="mediadores">
+        <div class="container">
+            <span class="section-badge">Para Mediadores</span>
+            <h2 class="section-title">El Marketplace de la Justicia Digital</h2>
+            <p class="section-subtitle">
+                Únete a la nueva generación de profesionales legales. Accede a casos globales, herramientas de IA y una comunidad de élite.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="7.5 4.21 12 6.81 16.5 4.21"/>
+                            <polyline points="7.5 19.79 7.5 14.6 3 12"/>
+                            <polyline points="21 12 16.5 14.6 16.5 19.79"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
+                    </div>
+                    <h3>Análisis de Casos con IA</h3>
+                    <p>Herramientas de inteligencia artificial que analizan documentos, identifican puntos clave y sugieren estrategias de mediación.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3>Escrow Inteligente</h3>
+                    <p>Contratos inteligentes que aseguran el pago de honorarios y garantizan la ejecución automática de acuerdos.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Marketplace Global</h3>
+                    <p>Accede a casos de todo el mundo. Sin necesidad de buscar clientes — ellos te encuentran a través de nuestra plataforma.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                    </div>
+                    <h3>Sistema de Reputación</h3>
+                    <p>Construye tu perfil basado en resultados verificables. Las resoluciones exitosas aumentan tu visibilidad y tarifas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="2" y1="12" x2="22" y2="12"/>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3>Disputas Transfronterizas</h3>
+                    <p>Especialízate en resolución de conflictos internacionales y contratos Web3-nativos sin limitaciones geográficas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>Track de Inversionista</h3>
+                    <p>Los primeros mediadores obtienen acceso a derechos de gobernanza y participación en el crecimiento futuro de la plataforma.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-primary">Aplica para Acceso Anticipado</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features for Public -->
+    <section class="public-section" id="clientes">
+        <div class="container">
+            <span class="section-badge" style="border-color: rgba(232, 129, 84, 0.3); color: var(--accent-orange);">Para Clientes</span>
+            <h2 class="section-title">Justicia Accesible para Todos</h2>
+            <p class="section-subtitle">
+                Ya seas freelancer, startup o empresa establecida — Akbal te ofrece la forma más rápida e inteligente de resolver conflictos.
+            </p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                    </div>
+                    <h3>Recepción Guiada por IA</h3>
+                    <p>Nuestro sistema inteligente te guía paso a paso para presentar tu caso de manera clara y completa.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <h3>Pagos Seguros con Escrow</h3>
+                    <p>Tu dinero está protegido en contratos inteligentes hasta que el acuerdo se cumpla. Seguridad total.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <h3>Pipeline Completo</h3>
+                    <p>De mediación a arbitraje a ejecución — todo en una sola plataforma sin necesidad de cambiar de sistema.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                    <h3>Marketplace de Mediadores</h3>
+                    <p>Encuentra al mediador perfecto para tu caso. Filtra por especialidad, idioma, experiencia y calificaciones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>Tiempos Transparentes</h3>
+                    <p>Conoce exactamente cuánto tiempo tomará cada etapa. Sin sorpresas, sin retrasos inexplicables.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>Precios Claros</h3>
+                    <p>Sin honorarios ocultos. Sabes exactamente cuánto costará resolver tu disputa antes de comenzar.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="btn btn-primary btn-primary-orange">Resuelve una Disputa Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Different -->
+    <section class="why-different">
+        <div class="container">
+            <span class="section-badge">La Diferencia Akbal</span>
+            <h2 class="section-title">No Somos Solo Otra Plataforma ODR</h2>
+            <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+                Akbal representa un cambio de paradigma en cómo se resuelven los conflictos en la era digital.
+            </p>
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <p class="old">Solo ODR tradicional</p>
+                    <p class="new">ODR + IA + Blockchain</p>
+                </div>
+                <div class="comparison-card">
+                    <p class="old">Solo software</p>
+                    <p class="new">Protocolo en evolución + Infraestructura</p>
+                </div>
+                <div class="comparison-card">
+                    <p class="old">Solo usuarios pasivos</p>
+                    <p class="new">Participantes activos en una red de justicia</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="container">
+            <span class="section-badge">Confianza y Seguridad</span>
+            <h2 class="section-title">Construido Sobre Principios Sólidos</h2>
+            <p class="section-subtitle">
+                Cada decisión de diseño prioriza la seguridad, privacidad y la justicia humana.
+            </p>
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h4>Seguridad Máxima</h4>
+                    <p>Cifrado de extremo a extremo y almacenamiento distribuido protegen tus datos.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <h4>Privacidad Protegida</h4>
+                    <p>Tus casos y documentos permanecen confidenciales. Cumplimiento total con LFPDPPP.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <h4>Cumplimiento NOM-151</h4>
+                    <p>Resoluciones legalmente vinculantes bajo el marco regulatorio mexicano.</p>
+                </div>
+                <div class="trust-item">
+                    <div class="trust-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h4>Humano en el Centro</h4>
+                    <p>La IA asiste, pero las decisiones finales siempre las toman mediadores humanos certificados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Vision -->
+    <section class="future-section">
+        <div class="future-content container">
+            <span class="section-badge" style="background: rgba(232, 129, 84, 0.2); border-color: rgba(232, 129, 84, 0.3); color: var(--accent-orange);">El Futuro</span>
+            <h2 class="section-title">Hacia la Economía Global de Justicia Digital</h2>
+            <p class="section-subtitle" style="margin-left: auto; margin-right: auto; max-width: 700px;">
+                Estamos construyendo la infraestructura que permitirá resolver millones de disputas de manera justa, rápida y accesible para todos.
+            </p>
+            <div class="future-items">
+                <div class="future-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Agentes IA resolviendo disputas</span>
+                </div>
+                <div class="future-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Cumplimiento NOM-151 automatizado</span>
+                </div>
+                <div class="future-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    <span>Red de justicia sin fronteras</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contacto">
+        <div class="cta-container">
+            <div class="cta-box">
+                <h3>¿Eres Mediador o Árbitro?</h3>
+                <p>Únete a los profesionales que están definiendo el futuro de la resolución de disputas. Acceso anticipado disponible ahora.</p>
+                <a href="#" class="btn btn-primary">Únete como Fundador</a>
+            </div>
+            <div class="cta-box cta-box-orange">
+                <h3>¿Necesitas Resolver una Disputa?</h3>
+                <p>Comienza hoy y experimenta la justicia del futuro. Proceso simple, resultados rápidos, legalmente vinculante.</p>
+                <a href="#" class="btn btn-primary btn-primary-orange">Inicia Tu Caso</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 120" fill="currentColor">
+                            <circle cx="25" cy="25" r="15"/>
+                            <circle cx="75" cy="25" r="15"/>
+                            <circle cx="50" cy="85" r="15"/>
+                            <path d="M50 10 L50 45 Q50 60 35 70 L15 85 L15 45 Q15 30 30 20 Z"/>
+                            <path d="M50 10 L50 45 Q50 60 65 70 L85 85 L85 45 Q85 30 70 20 Z"/>
+                        </svg>
+                        Akbal
+                    </div>
+                    <p>La nueva era de la justicia digital. Resolución de disputas impulsada por IA y blockchain para un mundo sin fronteras.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Plataforma</h4>
+                    <ul>
+                        <li><a href="#">Para Mediadores</a></li>
+                        <li><a href="#">Para Clientes</a></li>
+                        <li><a href="#">Cómo Funciona</a></li>
+                        <li><a href="#">Precios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="#">Centro de Ayuda</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Casos de Estudio</a></li>
+                        <li><a href="#">API Docs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Aviso Legal</a></li>
+                        <li><a href="#">NOM-151</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Akbal. Todos los derechos reservados. México.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        const nav = document.querySelector('.nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 15, 18, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 15, 18, 0.8)';
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-on-scroll');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.vision-card, .feature-card, .step, .trust-item, .comparison-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
